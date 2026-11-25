@@ -168,15 +168,12 @@ Each entry reports ontology-compatible accuracy / Macro-F1 (%). Higher is better
 
 | Dataset | scVerity | SCimilarity | CellTypist | SingleR | CASSIA | mLLMCelltype |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lung | **79.30** / **61.73** | 69.88 / 48.84 | 71.49 / 37.87 | 75.98 / 48.67 | 70.08 / 33.86 | 66.09 / 32.01 |
 | Small intestine | **64.91** / **69.43** | 56.28 / 50.69 | 60.81 / 61.90 | 54.78 / 53.68 | 61.83 / 46.80 | 61.27 / 38.49 |
-| Prostate | **59.60** / **61.91** | 37.09 / 45.56 | 47.01 / 53.69 | 45.84 / 33.44 | 34.16 / 35.54 | 37.19 / 35.04 |
 | Pan-cancer T-cell | **52.98** / **41.67** | 10.84 / 15.89 | 19.22 / 13.88 | 32.29 / 29.61 | 19.47 / 11.16 | 16.89 / 12.45 |
 | NSCLC T-cell | **66.18** / **38.17** | 33.53 / 17.02 | 44.75 / 21.59 | 52.43 / 30.51 | 49.63 / 22.00 | 43.30 / 24.10 |
-| HNSCC CD8+ T-cell | 22.35 / **32.46** | 19.26 / 16.03 | **27.86** / 21.72 | 22.22 / 23.27 | 10.27 / 8.69 | 3.10 / 3.87 |
-| **Dataset-equal mean** | **57.55** / **50.90** | 37.81 / 32.34 | 45.19 / 35.11 | 47.26 / 36.53 | 40.91 / 26.34 | 37.97 / 24.33 |
+| **Dataset-equal mean** | **61.36** / **49.76** | 33.55 / 27.87 | 41.59 / 32.46 | 46.50 / 37.93 | 43.64 / 26.65 | 40.49 / 25.01 |
 
-The dataset-equal mean assigns each dataset the same weight.
+The dataset-equal mean weights Small intestine, Pan-cancer T-cell, and NSCLC T-cell equally.
 
 ---
 
