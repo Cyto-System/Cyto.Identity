@@ -94,10 +94,10 @@ $$
 For each candidate $v$, the Analyst tests defining markers, sibling contrasts, cell-level heterogeneity, and technical explanations, assigning each claim into four rigorous evidence categories:
 
 $$
-e_{kv} \in \{\mathrm{Supported}\ (\mathrm{SUP}),\; \mathrm{Unresolved}\ (\mathrm{UNK}),\; \mathrm{Contradicted}\ (\mathrm{CON}),\; \mathrm{Unmeasured}\ (\mathrm{N/A})\}.
+e_{kv} \in \{\mathrm{Supported}, \mathrm{Unresolved}, \mathrm{Contradicted}, \mathrm{Unmeasured}\}.
 $$
 
-An unmeasured feature is strictly classified as $\mathrm{N/A}$ and is never treated as negative evidence.
+An unmeasured feature is never treated as negative evidence.
 
 ### 3. Knowledge Graph & Cross-Population Comparison
 
@@ -120,12 +120,12 @@ The Reviewer Agent executes five closed-loop actions:
 
 ### 5. Multimodal Meta-Review & Final Release
 
-Meta Review arbitrates challenging populations by integrating multimodal data (e.g., paired TCR repertoire, CITE-seq, or external proteomic atlases). For member cells $S \subseteq C_k$, candidate term $v^\star$ is released when:
+Meta Review arbitrates challenging populations by integrating multimodal data (e.g., paired TCR repertoire, CITE-seq, or external proteomic atlases). For member cells $S \subseteq C_k$, let $V_{\mathrm{elig}}(S)$ contain candidate terms with supported identity evidence, no remaining measurable contradiction, and observed required modalities. The released term satisfies:
 
 $$
-v^\star = \arg\max_{v \in \mathcal{V}^{\mathrm{elig}}(S)} \mathrm{depth}(v),
-\quad
-\mathcal{V}^{\mathrm{elig}}(S) = \left\{v: \mathrm{Identity}_S(v) = \mathrm{SUP},\; \mathrm{Conflict}_S(v) \neq \mathrm{CON},\; \mathrm{RequiredModality}_S(v) \neq \mathrm{N/A}\right\}.
+v^{\star} \in V_{\mathrm{elig}}(S),
+\qquad
+\mathrm{depth}(v^{\star}) = \max_{v \in V_{\mathrm{elig}}(S)} \mathrm{depth}(v).
 $$
 
 ---
@@ -149,7 +149,9 @@ scVerity is evaluated across three independent, disjoint single-cell cohorts com
 
 ## Case Study: Multimodal Lineage Annotation of Human T Cells
 
-We evaluate scVerity on **78,228 primary human T cells** across thymus and peripheral blood from 13 donors, evaluated against experimental FACS-sorted ground-truth annotations across five major T-cell lineages ($\mathrm{CD4}^{+}$, $\mathrm{CD8}^{+}$, $\gamma\delta$, MAIT, and iNKT).
+We evaluate scVerity on **78,228 primary human T cells** across thymus and peripheral blood from 13 donors, evaluated against experimental FACS-sorted ground-truth annotations across five major T-cell lineages (CD4+, CD8+, γδ T, MAIT, and iNKT).
+
+![Animated scVerity review showing evidence assessment, relabeling, and local population refinement](docs/assets/case-animation.gif)
 
 ### Stage-Wise Performance Progression
 
@@ -174,7 +176,7 @@ We evaluate scVerity on **78,228 primary human T cells** across thymus and perip
 </p>
 
 #### Key Biological Discoveries:
-1. **Reconciling $\mathrm{CD4}^{+}$/$\mathrm{CD8}^{+}$ Developmental Discordance:** Coreceptor shedding and cytotoxic activation programmes frequently cause cross-lineage confusion. Agent Review resolved discrepancies across all 13 donors, increasing $\mathrm{CD8}^{+}$ recall from **61.25% to 74.22%** with **+2,784 net validated corrections** (1,502 blood cells and 1,664 thymus cells corrected to $\mathrm{CD8}^{+}$, and 436 blood cells corrected to $\mathrm{CD4}^{+}$).
+1. **Reconciling CD4+/CD8+ Developmental Discordance:** Coreceptor shedding and cytotoxic activation programmes frequently cause cross-lineage confusion. Agent Review resolved discrepancies across all 13 donors, increasing CD8+ recall from **61.25% to 74.22%** with **+2,784 net validated corrections** (1,502 blood cells and 1,664 thymus cells corrected to CD8+, and 436 blood cells corrected to CD4+).
 2. **Dissecting Hidden Thymic Lineages via Local Community Refinement:** In parent thymic cluster envelopes, local graph re-clustering resolved three distinct sub-branches (C1--C3): *TRDC* detection rose from 13.5% in C1 to 83.2% in C2 and 96.6% in C3, isolating an authentic thymic $\gamma\delta$ developmental trajectory.
 3. **High-Fidelity Recovery of Rare Invariant T Cells:** Meta Review integrated same-cell paired TCR sequencing:
    - **179 iNKT cells** identified by canonical $\alpha$-chain CDR3 (TRAV10--TRAJ18) paired with TRBV25-1: **98.88% precision** (177/179) confirmed by CD1d-PBS57 tetramer sorting.
