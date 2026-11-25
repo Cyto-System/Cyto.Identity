@@ -182,7 +182,7 @@ The dataset-equal mean assigns each dataset the same weight.
 
 ## Case study
 
-The case examines a pediatric thymus and adult peripheral-blood T-cell dataset. Keeping the original UMAP partition as a fixed reference, scVerity builds a traceable evidence trail from donor-matched RNA comparisons and paired T-cell receptor RNA. This evidence is used to correct CD4/CD8 assignments and reconsider rare MAIT and iNKT populations.
+The case examines a pediatric thymus and adult peripheral-blood T-cell dataset. scVerity builds a traceable evidence trail from donor-matched RNA comparisons and paired T-cell receptor RNA. This evidence is used to correct CD4/CD8 assignments and reconsider rare MAIT and iNKT populations.
 
 ![Animated scVerity case showing evidence review, relabeling, and cluster splitting](docs/assets/case-animation.gif)
 
