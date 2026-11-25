@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="760" viewBox="0 0 1800 760" role="img" aria-labelledby="title desc">
+  <title id="title">Six-dataset scVerity benchmark</title>
+  <desc id="desc">Three-line table of ontology-compatible accuracy and Macro-F1 for scVerity, SCimilarity, CellTypist, SingleR, CASSIA, and mLLMCelltype. Bold marks the highest value for each metric in each row.</desc>
+  <rect width="1800" height="760" fill="#ffffff"/>
+  <style>
+    .title { font: 700 44px Arial, Helvetica, sans-serif; fill: #173B43; letter-spacing: -0.8px; }
+    .subtitle { font: 400 24px Arial, Helvetica, sans-serif; fill: #53666C; }
+    .header { font: 700 25px Arial, Helvetica, sans-serif; }
+    .rowlabel { font: 400 24px Arial, Helvetica, sans-serif; fill: #173B43; }
+    .metric { font: 400 24px Arial, Helvetica, sans-serif; fill: #173B43; }
+    .bold { font-weight: 700; }
+    .regular { font-weight: 400; }
+    .teal { fill: #1B6B63; }
+    .ink { fill: #173B43; }
+    .note { font: 400 19px Arial, Helvetica, sans-serif; fill: #53666C; }
+    .rule { stroke: #183E46; stroke-width: 3.2; }
+    .hair { stroke: #E7F0ED; stroke-width: 1.4; }
+  </style>
+  <text x="90" y="62" class="title">Six-dataset benchmark</text>
+<text x="90" y="101" class="subtitle">Ontology-compatible accuracy / Macro-F1 (%)</text>
+<text x="1710" y="101" text-anchor="end" class="note">Higher is better</text>
+<line x1="90" y1="146" x2="1710" y2="146" class="rule"/>
+<text x="102.0" y="184" text-anchor="start" class="header ink">Dataset</text>
+<text x="527.5" y="184" text-anchor="middle" class="header teal">scVerity</text>
+<text x="742.5" y="184" text-anchor="middle" class="header ink">SCimilarity</text>
+<text x="957.5" y="184" text-anchor="middle" class="header ink">CellTypist</text>
+<text x="1172.5" y="184" text-anchor="middle" class="header ink">SingleR</text>
+<text x="1387.5" y="184" text-anchor="middle" class="header ink">CASSIA</text>
+<text x="1602.5" y="184" text-anchor="middle" class="header ink">mLLMCelltype</text>
+<line x1="90" y1="215" x2="1710" y2="215" class="rule"/>
+<text x="90.0" y="247" class="rowlabel">Lung</text>
+<text x="527.5" y="247" text-anchor="middle" class="metric"><tspan class="bold">79.30</tspan><tspan class="regular"> / </tspan><tspan class="bold">61.73</tspan></text>
+<text x="742.5" y="247" text-anchor="middle" class="metric"><tspan class="regular">69.88</tspan><tspan class="regular"> / </tspan><tspan class="regular">48.84</tspan></text>
+<text x="957.5" y="247" text-anchor="middle" class="metric"><tspan class="regular">71.49</tspan><tspan class="regular"> / </tspan><tspan class="regular">37.87</tspan></text>
+<text x="1172.5" y="247" text-anchor="middle" class="metric"><tspan class="regular">75.98</tspan><tspan class="regular"> / </tspan><tspan class="regular">48.67</tspan></text>
+<text x="1387.5" y="247" text-anchor="middle" class="metric"><tspan class="regular">70.08</tspan><tspan class="regular"> / </tspan><tspan class="regular">33.86</tspan></text>
+<text x="1602.5" y="247" text-anchor="middle" class="metric"><tspan class="regular">66.09</tspan><tspan class="regular"> / </tspan><tspan class="regular">32.01</tspan></text>
+<line x1="90" y1="285" x2="1710" y2="285" class="hair"/>
+<text x="90.0" y="317" class="rowlabel">Small intestine</text>
+<text x="527.5" y="317" text-anchor="middle" class="metric"><tspan class="bold">64.91</tspan><tspan class="regular"> / </tspan><tspan class="bold">69.43</tspan></text>
+<text x="742.5" y="317" text-anchor="middle" class="metric"><tspan class="regular">56.28</tspan><tspan class="regular"> / </tspan><tspan class="regular">50.69</tspan></text>
+<text x="957.5" y="317" text-anchor="middle" class="metric"><tspan class="regular">60.81</tspan><tspan class="regular"> / </tspan><tspan class="regular">61.90</tspan></text>
+<text x="1172.5" y="317" text-anchor="middle" class="metric"><tspan class="regular">54.78</tspan><tspan class="regular"> / </tspan><tspan class="regular">53.68</tspan></text>
+<text x="1387.5" y="317" text-anchor="middle" class="metric"><tspan class="regular">61.83</tspan><tspan class="regular"> / </tspan><tspan class="regular">46.80</tspan></text>
+<text x="1602.5" y="317" text-anchor="middle" class="metric"><tspan class="regular">61.27</tspan><tspan class="regular"> / </tspan><tspan class="regular">38.49</tspan></text>
+<line x1="90" y1="355" x2="1710" y2="355" class="hair"/>
+<text x="90.0" y="387" class="rowlabel">Prostate</text>
+<text x="527.5" y="387" text-anchor="middle" class="metric"><tspan class="bold">59.60</tspan><tspan class="regular"> / </tspan><tspan class="bold">61.91</tspan></text>
+<text x="742.5" y="387" text-anchor="middle" class="metric"><tspan class="regular">37.09</tspan><tspan class="regular"> / </tspan><tspan class="regular">45.56</tspan></text>
+<text x="957.5" y="387" text-anchor="middle" class="metric"><tspan class="regular">47.01</tspan><tspan class="regular"> / </tspan><tspan class="regular">53.69</tspan></text>
+<text x="1172.5" y="387" text-anchor="middle" class="metric"><tspan class="regular">45.84</tspan><tspan class="regular"> / </tspan><tspan class="regular">33.44</tspan></text>
+<text x="1387.5" y="387" text-anchor="middle" class="metric"><tspan class="regular">34.16</tspan><tspan class="regular"> / </tspan><tspan class="regular">35.54</tspan></text>
+<text x="1602.5" y="387" text-anchor="middle" class="metric"><tspan class="regular">37.19</tspan><tspan class="regular"> / </tspan><tspan class="regular">35.04</tspan></text>
+<line x1="90" y1="425" x2="1710" y2="425" class="hair"/>
+<text x="90.0" y="457" class="rowlabel">Pan-cancer T-cell</text>
+<text x="527.5" y="457" text-anchor="middle" class="metric"><tspan class="bold">52.98</tspan><tspan class="regular"> / </tspan><tspan class="bold">41.67</tspan></text>
+<text x="742.5" y="457" text-anchor="middle" class="metric"><tspan class="regular">10.84</tspan><tspan class="regular"> / </tspan><tspan class="regular">15.89</tspan></text>
+<text x="957.5" y="457" text-anchor="middle" class="metric"><tspan class="regular">19.22</tspan><tspan class="regular"> / </tspan><tspan class="regular">13.88</tspan></text>
+<text x="1172.5" y="457" text-anchor="middle" class="metric"><tspan class="regular">32.29</tspan><tspan class="regular"> / </tspan><tspan class="regular">29.61</tspan></text>
+<text x="1387.5" y="457" text-anchor="middle" class="metric"><tspan class="regular">19.47</tspan><tspan class="regular"> / </tspan><tspan class="regular">11.16</tspan></text>
+<text x="1602.5" y="457" text-anchor="middle" class="metric"><tspan class="regular">16.89</tspan><tspan class="regular"> / </tspan><tspan class="regular">12.45</tspan></text>
+<line x1="90" y1="495" x2="1710" y2="495" class="hair"/>
+<text x="90.0" y="527" class="rowlabel">NSCLC T-cell</text>
+<text x="527.5" y="527" text-anchor="middle" class="metric"><tspan class="bold">66.18</tspan><tspan class="regular"> / </tspan><tspan class="bold">38.17</tspan></text>
+<text x="742.5" y="527" text-anchor="middle" class="metric"><tspan class="regular">33.53</tspan><tspan class="regular"> / </tspan><tspan class="regular">17.02</tspan></text>
+<text x="957.5" y="527" text-anchor="middle" class="metric"><tspan class="regular">44.75</tspan><tspan class="regular"> / </tspan><tspan class="regular">21.59</tspan></text>
+<text x="1172.5" y="527" text-anchor="middle" class="metric"><tspan class="regular">52.43</tspan><tspan class="regular"> / </tspan><tspan class="regular">30.51</tspan></text>
+<text x="1387.5" y="527" text-anchor="middle" class="metric"><tspan class="regular">49.63</tspan><tspan class="regular"> / </tspan><tspan class="regular">22.00</tspan></text>
+<text x="1602.5" y="527" text-anchor="middle" class="metric"><tspan class="regular">43.30</tspan><tspan class="regular"> / </tspan><tspan class="regular">24.10</tspan></text>
+<line x1="90" y1="565" x2="1710" y2="565" class="hair"/>
+<text x="90.0" y="597" class="rowlabel">HNSCC CD8+ T-cell</text>
+<text x="527.5" y="597" text-anchor="middle" class="metric"><tspan class="regular">22.35</tspan><tspan class="regular"> / </tspan><tspan class="bold">32.46</tspan></text>
+<text x="742.5" y="597" text-anchor="middle" class="metric"><tspan class="regular">19.26</tspan><tspan class="regular"> / </tspan><tspan class="regular">16.03</tspan></text>
+<text x="957.5" y="597" text-anchor="middle" class="metric"><tspan class="bold">27.86</tspan><tspan class="regular"> / </tspan><tspan class="regular">21.72</tspan></text>
+<text x="1172.5" y="597" text-anchor="middle" class="metric"><tspan class="regular">22.22</tspan><tspan class="regular"> / </tspan><tspan class="regular">23.27</tspan></text>
+<text x="1387.5" y="597" text-anchor="middle" class="metric"><tspan class="regular">10.27</tspan><tspan class="regular"> / </tspan><tspan class="regular">8.69</tspan></text>
+<text x="1602.5" y="597" text-anchor="middle" class="metric"><tspan class="regular">3.10</tspan><tspan class="regular"> / </tspan><tspan class="regular">3.87</tspan></text>
+<line x1="90" y1="635" x2="1710" y2="635" class="hair"/>
+<text x="90.0" y="667" class="rowlabel bold">Dataset-equal mean</text>
+<text x="527.5" y="667" text-anchor="middle" class="metric"><tspan class="bold">57.55</tspan><tspan class="regular"> / </tspan><tspan class="bold">50.90</tspan></text>
+<text x="742.5" y="667" text-anchor="middle" class="metric"><tspan class="regular">37.81</tspan><tspan class="regular"> / </tspan><tspan class="regular">32.34</tspan></text>
+<text x="957.5" y="667" text-anchor="middle" class="metric"><tspan class="regular">45.19</tspan><tspan class="regular"> / </tspan><tspan class="regular">35.11</tspan></text>
+<text x="1172.5" y="667" text-anchor="middle" class="metric"><tspan class="regular">47.26</tspan><tspan class="regular"> / </tspan><tspan class="regular">36.53</tspan></text>
+<text x="1387.5" y="667" text-anchor="middle" class="metric"><tspan class="regular">40.91</tspan><tspan class="regular"> / </tspan><tspan class="regular">26.34</tspan></text>
+<text x="1602.5" y="667" text-anchor="middle" class="metric"><tspan class="regular">37.97</tspan><tspan class="regular"> / </tspan><tspan class="regular">24.33</tspan></text>
+<line x1="90" y1="714" x2="1710" y2="714" class="rule"/>
+<text x="90" y="746" class="note">Bold marks the highest accuracy and the highest Macro-F1 separately in each row.</text>
+</svg>
