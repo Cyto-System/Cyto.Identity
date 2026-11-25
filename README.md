@@ -151,8 +151,6 @@ scVerity is evaluated across three independent, disjoint single-cell cohorts com
 
 We evaluate scVerity on **78,228 primary human T cells** across thymus and peripheral blood from 13 donors, evaluated against experimental FACS-sorted ground-truth annotations across five major T-cell lineages (CD4+, CD8+, γδ T, MAIT, and iNKT).
 
-![Animated scVerity review showing evidence assessment, relabeling, and local population refinement](docs/assets/case-animation.gif)
-
 ### Stage-Wise Performance Progression
 
 | Verification Stage | Accuracy (%) | Macro-F1 | Reclassified Cells | Net Correct Gain | Biological Focus |
@@ -165,15 +163,7 @@ We evaluate scVerity on **78,228 primary human T cells** across thymus and perip
 
 ### Visual Evidence & Biological Discoveries
 
-<p align="center">
-  <a href="docs/assets/fig_tcell_iteration.pdf"><img src="docs/assets/fig_tcell_iteration.png" width="92%" alt="Iterative review actions, evidence, and final annotation in human T cells"></a>
-  <br><em>Figure 2: Iterative review actions, donor-matched expression contrasts, and local Leiden graph refinement.</em>
-</p>
-
-<p align="center">
-  <a href="docs/assets/fig_tcell_receptor.pdf"><img src="docs/assets/fig_tcell_receptor.png" width="92%" alt="Meta review, same-cell paired receptor evidence, and sorting validation"></a>
-  <br><em>Figure 3: Same-cell paired TCR evidence, physical tetramer sorting validation, and dropout rescue analysis.</em>
-</p>
+![Animated scVerity review showing evidence assessment, relabeling, and local population refinement](docs/assets/case-animation.gif)
 
 #### Key Biological Discoveries:
 1. **Reconciling CD4+/CD8+ Developmental Discordance:** Coreceptor shedding and cytotoxic activation programmes frequently cause cross-lineage confusion. Agent Review resolved discrepancies across all 13 donors, increasing CD8+ recall from **61.25% to 74.22%** with **+2,784 net validated corrections** (1,502 blood cells and 1,664 thymus cells corrected to CD8+, and 436 blood cells corrected to CD4+).
