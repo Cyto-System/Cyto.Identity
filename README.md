@@ -58,9 +58,9 @@ Reference labels are reserved for evaluation and do not enter clustering, knowle
 For cell $i$ with expression profile $x_i$, the Adaptive Manifold Provider encodes gene rank, detection support, and gene-programme activity into a representation $z_i\in\mathbb{R}^{512}$. Each candidate identity $c$ has multiple prototypes $\mu_{cr}$. A cell-conditioned metric stretches the locally discriminative directions:
 
 $$
-G_i=I+\frac{1}{r_L}L_i^\top L_i,
+G_i=I+\frac{1}{r_L}L_i^{\top} L_i,
 \qquad
-D_{icr}=(z_i-\mu_{cr})^\top G_i(z_i-\mu_{cr}).
+D_{icr}=(z_i-\mu_{cr})^{\top} G_i(z_i-\mu_{cr}).
 $$
 
 Direct classification, prototype matching, and metric matching give branch posteriors $q_{ic}^{j}$. Their uncertainty-dependent weights $\alpha_{i\ell(c)j}$ are combined under the lineage prior $\pi_i$:
@@ -138,12 +138,12 @@ Separation in a UMAP, occurrence in a single donor, or a majority candidate is n
 For the cells $S\subseteq C_k$ covered by a claim, let $E(S)$ contain the candidate terms whose identity evidence is supported, whose measurable contradictions have been resolved, and whose required assay modalities were observed.
 
 $$
-v^*\in E(S),
+v^{\star}\in E(S),
 \qquad
-\mathrm{depth}(v^*)=\max_{v\in E(S)}\mathrm{depth}(v).
+\mathrm{depth}(v^{\star})=\max_{v\in E(S)}\mathrm{depth}(v).
 $$
 
-The Reviewer assigns $v^*$. If multiple alternatives remain supported and are incomparable in the ontology hierarchy, a supported common ancestor is assigned instead. Evidence strength is described as strong, tentative, or undetermined; these categories summarize the available support rather than model confidence.
+The Reviewer assigns $v^{\star}$. If multiple alternatives remain supported and are incomparable in the ontology hierarchy, a supported common ancestor is assigned instead. Evidence strength is described as strong, tentative, or undetermined; these categories summarize the available support rather than model confidence.
 
 The final annotation reports the identity, state, ontology reference, evidence strength, counterevidence, affected cells, and alternative interpretations that remain.
 
@@ -180,13 +180,15 @@ The dataset-equal mean assigns each dataset the same weight.
 
 ---
 
-## Case animation
+## Case study
 
-The animation follows evidence review, candidate reassessment, relabeling, and cluster splitting in a local UMAP population.
+The case uses GSE249684, comprising pediatric thymus and adult peripheral-blood T cells from 13 donors. The analysis retains 78,228 cells after quality control and uses the original 11-cluster UMAP as a fixed reference. scVerity builds a traceable evidence trail from donor-matched RNA comparisons, paired T-cell receptor RNA, and the original population structure. This review corrects CD4/CD8 assignments and reassesses rare MAIT and iNKT cells.
+
+Meta Review raises CD8 recall across donors from 61.25% to 74.22%. At the final stage, paired receptor and same-cell RNA evidence support 179 iNKT relabels and 432 MAIT relabels; 177/179 and 430/432 agree with the published sorting labels. Five-lineage accuracy increases from 52.29% to 56.63%, and Macro-F1 from 0.4304 to 0.4761.
 
 ![Animated scVerity case showing evidence review, relabeling, and cluster splitting](docs/assets/case-animation.gif)
 
-This example illustrates the annotation process; the benchmark table provides the quantitative evaluation.
+The animation shows evidence review, candidate reassessment, relabeling, and cluster splitting in a local UMAP population.
 
 ---
 
