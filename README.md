@@ -182,13 +182,11 @@ The dataset-equal mean assigns each dataset the same weight.
 
 ## Case study
 
-The case uses GSE249684, comprising pediatric thymus and adult peripheral-blood T cells from 13 donors. The analysis retains 78,228 cells after quality control and uses the original 11-cluster UMAP as a fixed reference. scVerity builds a traceable evidence trail from donor-matched RNA comparisons, paired T-cell receptor RNA, and the original population structure. This review corrects CD4/CD8 assignments and reassesses rare MAIT and iNKT cells.
-
-Meta Review raises CD8 recall across donors from 61.25% to 74.22%. At the final stage, paired receptor and same-cell RNA evidence support 179 iNKT relabels and 432 MAIT relabels; 177/179 and 430/432 agree with the published sorting labels. Five-lineage accuracy increases from 52.29% to 56.63%, and Macro-F1 from 0.4304 to 0.4761.
+The case examines a pediatric thymus and adult peripheral-blood T-cell dataset. Keeping the original UMAP partition as a fixed reference, scVerity builds a traceable evidence trail from donor-matched RNA comparisons and paired T-cell receptor RNA. This evidence is used to correct CD4/CD8 assignments and reconsider rare MAIT and iNKT populations.
 
 ![Animated scVerity case showing evidence review, relabeling, and cluster splitting](docs/assets/case-animation.gif)
 
-The animation shows evidence review, candidate reassessment, relabeling, and cluster splitting in a local UMAP population.
+The animation shows how candidate labels are revisited through evidence review, relabeling, and localized cluster refinement.
 
 ---
 
