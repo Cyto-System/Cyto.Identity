@@ -20,8 +20,6 @@
 
 **Cyto.Identity** is the cell-identity module of the **Cyto virtual cell model family**, jointly developed by **BGI Research** and **Zhongguancun Academy**. The **scVerity** model first proposes candidate cell identities and then tests those candidates against the molecular programmes measured in the query sample.
 
-> **Reference corpus:** 8,718,924 cells and 203 Cell Ontology labels. **Candidates:** up to five ranked identities per cell. **Final annotation:** an ontology-linked identity and state, together with the supporting evidence and affected cells.
-
 ---
 
 ## Motivation
