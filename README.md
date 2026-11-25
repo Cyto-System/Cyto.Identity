@@ -40,12 +40,14 @@
 
 *Click the figure to open the vector PDF.*
 
-The framework combines four connected parts:
+The framework comprises four connected parts:
 
-1. the **Adaptive Manifold Provider** ranks ontology candidates for each cell;
-2. the **Analyst** constructs label-free populations and measures local evidence;
-3. the **Reviewer** compares clusters and consults biological knowledge;
-4. the resulting annotation states the supported identity, its evidence, and the cells to which it applies.
+1. **Provider:** the Adaptive Manifold Provider proposes ranked ontology candidates for each cell;
+2. **Agent:** the Analyst builds label-free populations and a Per-Cluster Report from query measurements, while the Reviewer compares them with relevant clusters and decides the next step;
+3. **Knowledge Graph:** ontology relations, marker panels, tissue context, and assay requirements provide external constraints and competing explanations;
+4. **Meta Review:** an optional specialist assessment helps resolve difficult or conflicting interpretations.
+
+The final annotation is the output of this process; it is not a fifth component.
 
 Reference labels are reserved for evaluation and do not enter clustering, knowledge retrieval, or annotation decisions.
 
