@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Scope-cell%20identity%20%7C%20state-2B6F88.svg" alt="Cell identity and state">
 </p>
 
-**Cyto.Identity** is the cell-identity module of the **Cyto virtual cell model family**, jointly developed by **BGI Research** and **Zhongguancun Academy**. The **scVerity** model first proposes candidate cell identities and then tests those candidates against the molecular programmes measured in the query sample.
+**Cyto.Identity** is the cell-identity module of the **Cyto spatiotemporal cell model family**, jointly developed by **BGI Research** and **Zhongguancun Academy**. The **scVerity** model first proposes candidate cell identities and then tests those candidates against the molecular programmes measured in the query sample.
 
 ---
 
@@ -192,7 +192,7 @@ The animation shows how candidate labels are revisited through evidence review, 
 
 ## Cyto System
 
-**Cyto** organizes virtual-cell modeling into composable, biologically grounded modules. Cyto.Identity addresses cell identity and state; the organization indexes perturbation-response, spatial, and other modules as they become available.
+**Cyto** organizes spatiotemporal-cell modeling into composable, biologically grounded modules. Cyto.Identity addresses cell identity and state; the organization indexes perturbation-response, spatial, and other modules as they become available.
 
 Explore **[Cyto-System](https://github.com/Cyto-System)**.
 
