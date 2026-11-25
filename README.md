@@ -16,180 +16,187 @@
   <a href="https://github.com/Cyto-System"><img src="https://img.shields.io/badge/Family-Cyto%20System-1B6B63.svg" alt="Cyto System"></a>
   <a href="https://github.com/Cyto-System"><img src="https://img.shields.io/badge/Institution-BGI%20Research%20%7C%20Zhongguancun%20Academy-1B6B63.svg" alt="BGI Research | Zhongguancun Academy"></a>
   <img src="https://img.shields.io/badge/Scope-cell%20identity%20%7C%20state-2B6F88.svg" alt="Cell identity and state">
+  <img src="https://img.shields.io/badge/Benchmark-3%20Independent%20Cohorts-success.svg" alt="Benchmark">
+  <img src="https://img.shields.io/badge/Case%20Study-78k%20Human%20T%20Cells-informational.svg" alt="Case Study">
 </p>
 
-**Cyto.Identity** is the cell-identity module of the **Cyto spatiotemporal cell model family**, jointly developed by **BGI Research** and **Zhongguancun Academy**. The **scVerity** model first proposes candidate cell identities and then tests those candidates against the molecular programmes measured in the query sample.
+**Cyto.Identity** is the cell-identity module of the **Cyto spatiotemporal cell model family**, jointly developed by **BGI Research** and **Zhongguancun Academy**. The **scVerity** framework decouples per-cell candidate hypothesis generation from evidence-based biological verification: an **Adaptive Manifold Provider** proposes ranked candidate identities, which are rigorously audited and adjudicated through an iterative, multi-agent reasoning loop against the molecular programmes measured directly in the query sample.
 
 ---
 
 ## Motivation
 
-**Continuous variation provides local context.** Differentiation, activation, and tissue adaptation place related cells along continuous trajectories. A global embedding may recover the correct lineage while failing to distinguish its nearest sibling subtype. scVerity therefore learns local geometry and multiple prototypes, preserving competing identities until their differences are tested.
-
-**Partial discreteness reveals heterogeneity.** A cluster may contain several identities or states, while one identity may span several transcriptional modes. scVerity separates cluster membership from identity assignment and evaluates lineage, differentiation, function, tissue context, and technical quality as distinct evidence dimensions.
+- **Continuous variation provides local context.** Differentiation, activation, and tissue adaptation place related cells along continuous developmental trajectories. A global embedding often recovers the broad lineage while failing to separate its nearest sibling subtypes. scVerity learns a cell-conditioned Riemannian metric and multiple prototypes, preserving competing identities until local differences are tested.
+- **Partial discreteness reveals heterogeneity.** A cluster may contain multiple distinct identities or transient states, while one biological identity may span multiple transcriptional modes. scVerity separates label-free population construction from identity assignment, evaluating lineage, differentiation, function, tissue context, and technical quality as distinct evidence dimensions.
+- **Sample-grounded verification prevents hallucination.** Single-cell foundation models and reference classifiers assign labels based on global embedding proximity rather than observed gene programmes. scVerity requires measurable molecular support within the query sample, preventing erroneous over-annotation.
 
 > **Cell annotation = high-recall candidates from the manifold and knowledge graph + measurable local-population evidence from the Analyst + the finest supported label under Reviewer constraints.**
 
 ---
 
-## System overview
+## System Overview
 
 [![scVerity main figure: Adaptive Manifold Provider, Analyst Agent, Per-Cluster Report, Reviewer Agent, knowledge graph, Meta Review, and ontology-linked annotation](docs/assets/scverity-fig1.png)](docs/assets/scverity-fig1.pdf)
 
 *Click the figure to open the vector PDF.*
 
-The framework comprises four connected parts:
+The framework comprises four connected, modular components:
 
-1. **Provider:** the Adaptive Manifold Provider proposes ranked ontology candidates for each cell;
-2. **Agent:** the Analyst builds label-free populations and a Per-Cluster Report from query measurements, while the Reviewer compares them with relevant clusters and decides the next step;
-3. **Knowledge Graph:** ontology relations, marker panels, tissue context, and assay requirements provide external constraints and competing explanations;
-4. **Meta Review:** an optional specialist assessment helps resolve difficult or conflicting interpretations.
+1. **Adaptive Manifold Provider:** Pretrained once across 8.72M reference cells spanning 203 Cell Ontology labels to propose ranked ontology candidate distributions ($P_i$) using multi-view representation learning and cell-conditioned quadratic metric tensors.
+2. **Analyst Agent:** Autonomously builds label-free cell populations from query expression ($X$) and sample metadata ($M$), generating a structured **Per-Cluster Report** across internal evidence, external review, and action logs.
+3. **Reviewer Agent & Knowledge Graph:** Interrogates candidate hypotheses, retrieves external marker panels and tissue constraints via reciprocal rank fusion, and executes targeted actions (**Inspect**, **Split**, **Merge**, **Ancestor Fallback**, or **Report**).
+4. **Meta Review:** Multi-agent specialist adjudication that incorporates multimodal measurements (e.g., same-cell paired $\alpha\beta$ and $\gamma\delta$ TCR repertoire sequences, CITE-seq surface proteins, and external proteomic reference atlases) to resolve complex lineage ambiguities and gene dropout.
 
-The final annotation is the output of this process; it is not a fifth component.
-
-Reference labels are reserved for evaluation and do not enter clustering, knowledge retrieval, or annotation decisions.
+The final output is an **Ontology-Constrained Release** declaring the finest supported identity, cellular state, and traceable evidence record for each verified cell population.
 
 ---
 
-## From candidates to evidence-supported identities
+## From Candidates to Evidence-Supported Identities
 
-### Candidate generation
+### 1. Candidate Hypothesis Generation
 
-For cell $i$ with expression profile $x_i$, the Adaptive Manifold Provider encodes gene rank, detection support, and gene-programme activity into a representation $z_i\in\mathbb{R}^{512}$. Each candidate identity $c$ has multiple prototypes $\mu_{cr}$. A cell-conditioned metric stretches the locally discriminative directions:
+For cell $i$ with expression profile $x_i$, the Adaptive Manifold Provider encodes gene rank, binary detection support, and coordinated gene programmes into a representation $z_i\in\mathbb{R}^{512}$. Each candidate identity $c$ is modeled by $M_c$ prototypes $\mu_{cr}$. A cell-conditioned metric tensor stretches locally discriminative directions:
 
 $$
-G_i=I+\frac{1}{r_L}L_i^{\top} L_i,
+G_i = I + \frac{1}{r_L} L_i^{\top} L_i,
 \qquad
-D_{icr}=(z_i-\mu_{cr})^{\top} G_i(z_i-\mu_{cr}).
+D_{icr} = (z_i - \mu_{cr})^{\top} G_i (z_i - \mu_{cr}).
 $$
 
-Direct classification, prototype matching, and metric matching give branch posteriors $q_{ic}^{j}$. Their uncertainty-dependent weights $\alpha_{i\ell(c)j}$ are combined under the lineage prior $\pi_i$:
+Direct classification logits, prototype matching, and Riemannian metric matching are combined under dynamic routing weights $\alpha_{i,\ell(c),j}$ and lineage prior $\pi_i$:
 
 $$
-p_i(c)=\pi_i(\ell(c))\sum_j\alpha_{i\ell(c)j}q_{ic}^{j},
+p_i(c) = \pi_i(\ell(c)) \sum_{j\in\{\mathrm{dir},\mathrm{proto},\mathrm{met}\}} \alpha_{i,\ell(c),j} q_{ic}^{j},
 \qquad
-P_i=\mathrm{Top5}_c\,p_i(c).
+P_i = \mathrm{Top5}_c\, p_i(c).
 $$
 
-Candidate scores prioritize hypotheses and are not interpreted as calibrated probabilities. The Provider does not define clusters. Identities outside $P_i$ can still be proposed by knowledge-guided matching to the observed expression programme.
+Candidate scores prioritize biological hypotheses without defining cell clusters. Identities outside $P_i$ can still be introduced by knowledge-guided retrieval when supported by observed expression programmes.
 
-### Label-free populations and local evidence
+### 2. Label-Free Population Construction & Local Evidence
 
-The Analyst constructs populations independently of the Provider:
-
-$$
-C^{(0)}=\Pi_{\theta}(X,M),
-$$
-
-where $X$ is expression, $M$ is sample metadata, and $\Pi_{\theta}$ denotes QC, CP10k with `log1p`, up to 2,000 HVGs, up to 50 PCs, a two-dimensional UMAP, a new 15-nearest-neighbour graph, and Leiden clustering across resolutions and seeds.
-
-After clustering, candidate support within population $C_k$ is summarized using the first-ranked term $P_{i1}$ and the full candidate set $P_i$:
+The Analyst Agent constructs cellular populations completely independently of the Provider predictions:
 
 $$
-\rho_{kv}^{(1)}=\frac{1}{|C_k|}\sum_{i\in C_k}\mathbf{1}\!\left[v=P_{i1}\right],
+C^{(0)} = \Pi_{\theta}(X, M),
+$$
+
+where $\Pi_{\theta}$ denotes standard quality control, CP10k normalization with $\log(1+x)$, selection of 2,000 highly variable genes, 50 principal components, a two-dimensional UMAP projection, and a 15-nearest-neighbour graph partitioned via Leiden community detection across resolutions and seeds.
+
+Within population $C_k$, candidate support is summarized by top-1 and top-5 appearance frequencies:
+
+$$
+\rho_{kv}^{(1)} = \frac{1}{|C_k|} \sum_{i\in C_k} \mathbf{1}\!\left[v = P_{i1}\right],
 \qquad
-\rho_{kv}^{(5)}=\frac{1}{|C_k|}\sum_{i\in C_k}\mathbf{1}\!\left[v\in P_i\right].
+\rho_{kv}^{(5)} = \frac{1}{|C_k|} \sum_{i\in C_k} \mathbf{1}\!\left[v \in P_i\right].
 $$
 
-These statistics describe population composition and are not treated as votes. For each candidate $v$, the Analyst tests defining features, nearest competing identities, cell-level heterogeneity, and technical explanations. Each requirement is assigned one evidence category:
+For each candidate $v$, the Analyst tests defining markers, sibling contrasts, cell-level heterogeneity, and technical explanations, assigning each claim into four rigorous evidence categories:
 
 $$
-e_{kv}\in\{\mathrm{Supported},\mathrm{Unresolved},\mathrm{Contradicted},\mathrm{Unmeasured}\}.
+e_{kv} \in \{\mathrm{Supported}\ (\mathrm{SUP}),\; \mathrm{Unresolved}\ (\mathrm{UNK}),\; \mathrm{Contradicted}\ (\mathrm{CON}),\; \mathrm{Unmeasured}\ (\mathrm{N/A})\}.
 $$
 
-These categories distinguish measurable support, insufficient resolution, direct contradiction, and an unobserved modality. An unmeasured feature is never treated as negative evidence. The Per-Cluster Report links these observations and comparisons to the source cells.
+An unmeasured feature is strictly classified as $\mathrm{N/A}$ and is never treated as negative evidence.
 
-### Knowledge-guided comparison
+### 3. Knowledge Graph & Cross-Population Comparison
 
-Curated Cell Ontology profiles are ranked by BM25 marker breadth $B(c)$ and inverse-frequency-weighted panel containment $C(c)$:
-
-$$
-R(c)=\frac{1}{60+r_B(c)}+\frac{1}{60+r_C(c)}.
-$$
-
-The Reviewer queries with observed genes, programmes, tissue, assay modality, and the sibling distinction under consideration. Retrieval can introduce identities outside the initial candidate list and returns ontology relations, positive and negative markers, modality requirements, and provenance. The knowledge graph expands the set of hypotheses; query measurements determine their support.
-
-Related clusters provide comparative context. A shared lineage marker can support a broad parent term without resolving a subtype, and a functional programme may occur across distinct identities. The relevant evidence is therefore a target-versus-reference contrast for the nearest competing explanation.
-
-### Cluster revision
-
-The Reviewer can respond in five ways:
-
-- **Inspect:** request the smallest additional measurement that can distinguish competing identities.
-- **Split:** separate $C_k$ into $C_{k1}$ and $C_{k2}$ only when cell-level biological differences remain after technical explanations are considered.
-- **Merge:** combine populations only when they share a supported identity and no meaningful identity or state boundary would be lost.
-- **Return to an ancestor:** report a supported higher-level term when finer alternatives cannot be distinguished.
-- **Report:** assign the most specific supported identity and state to the cells for which the evidence applies.
-
-For a split, the two resulting populations satisfy
+Curated Cell Ontology profiles are retrieved by combining BM25 marker breadth $B(c)$ and inverse-frequency panel containment $C(c)$ through reciprocal rank fusion:
 
 $$
-C_{k1}\cap C_{k2}=\emptyset,
-\qquad
-C_{k1}\cup C_{k2}=C_k.
+R(c) = \frac{1}{60 + r_B(c)} + \frac{1}{60 + r_C(c)}.
 $$
 
-Separation in a UMAP, occurrence in a single donor, or a majority candidate is not sufficient evidence for a split. Revisions retain the observations and rationale that supported earlier conclusions.
+Related populations serve as comparative references. A shared lineage marker can support a broad ancestor without resolving sibling subtypes; hence, decisive evidence requires targeted target-versus-reference contrasts.
 
-### Meta Review and final annotation
+### 4. Review Actions & Convergence
 
-**Meta Review is optional.** For a difficult cluster, the review request includes the draft annotation, competing terms, decisive measurements, counterevidence, and unresolved question. The returned opinion is stored with its source and is accepted only after its claims are checked against the measured results. It is not treated as an additional assay.
+The Reviewer Agent executes five closed-loop actions:
+- **Inspect:** Request targeted molecular measurements or expression contrasts from the Analyst.
+- **Split:** Partition $C_k$ into disjoint sub-populations $C_{k1} \cap C_{k2} = \emptyset$ ($C_{k1} \cup C_{k2} = C_k$) only when verifiable, cell-level biological divergence persists after ruling out technical batch artifacts.
+- **Merge:** Combine populations only when they share a supported biological identity and no meaningful functional boundary is lost.
+- **Ancestor Fallback:** Report a conservative common ancestor in the Cell Ontology when fine-grained sibling alternatives cannot be resolved by available measurements.
+- **Report:** Assign the finest supported identity and state to the member cells.
 
-For the cells $S\subseteq C_k$ covered by a claim, let $E(S)$ contain the candidate terms whose identity evidence is supported, whose measurable contradictions have been resolved, and whose required assay modalities were observed.
+### 5. Multimodal Meta-Review & Final Release
+
+Meta Review arbitrates challenging populations by integrating multimodal data (e.g., paired TCR repertoire, CITE-seq, or external proteomic atlases). For member cells $S \subseteq C_k$, candidate term $v^\star$ is released when:
 
 $$
-v^{\star}\in E(S),
-\qquad
-\mathrm{depth}(v^{\star})=\max_{v\in E(S)}\mathrm{depth}(v).
+v^\star = \arg\max_{v \in \mathcal{V}^{\mathrm{elig}}(S)} \mathrm{depth}(v),
+\quad
+\mathcal{V}^{\mathrm{elig}}(S) = \left\{v: \mathrm{Identity}_S(v) = \mathrm{SUP},\; \mathrm{Conflict}_S(v) \neq \mathrm{CON},\; \mathrm{RequiredModality}_S(v) \neq \mathrm{N/A}\right\}.
 $$
-
-The Reviewer assigns $v^{\star}$. If multiple alternatives remain supported and are incomparable in the ontology hierarchy, a supported common ancestor is assigned instead. Evidence strength is described as strong, tentative, or undetermined; these categories summarize the available support rather than model confidence.
-
-The final annotation reports the identity, state, ontology reference, evidence strength, counterevidence, affected cells, and alternative interpretations that remain.
 
 ---
 
-## Positioning
+## Benchmark Evaluation
 
-| Path | Examples | What scVerity adds |
-| :--- | :--- | :--- |
-| Reference mapping | SingleR and related methods | Manifold candidates become hypotheses checked against query measurements |
-| Classification and retrieval | CellTypist, SCimilarity | Label-free populations, population evidence, knowledge-guided expansion, and explicit unresolved terms |
-| Clustering with marker review | Manual or scripted annotation | Targeted evidence, split/merge decisions, ancestor-level annotation, and retained rationale |
-| Knowledge and agent annotation | CASSIA, mLLMCelltype | A separate measured-evidence layer, cross-cluster comparison, cell-level applicability, and Meta Review |
+scVerity is evaluated across three independent, disjoint single-cell cohorts comprising 577,063 cells with zero study-, donor-, and cell-level overlap with the pretraining corpus. Performance is measured using multi-assertion ontology compatibility (Accuracy / Macro-F1, %):
 
-Candidate scores are not treated as the final biological argument, and agent summaries are not treated as substitutes for measured statistics.
+| Dataset | Cells / Donors | scVerity | SCimilarity | CellTypist | SingleR | CASSIA | mLLMCelltype |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Small intestine** | 89,849 / 13 | **64.91 / 69.43** | 56.28 / 50.69 | 60.81 / 61.90 | 54.78 / 53.68 | 61.83 / 46.80 | 61.27 / 38.49 |
+| **Pan-cancer T-cell** | 368,852 / 256 | **52.98 / 41.67** | 10.84 / 15.89 | 19.22 / 13.88 | 32.29 / 29.61 | 19.47 / 11.16 | 16.89 / 12.45 |
+| **NSCLC T-cell** | 118,362 / 36 | **66.18 / 38.17** | 33.53 / 17.02 | 44.75 / 21.59 | 52.43 / 30.51 | 49.63 / 22.00 | 43.30 / 24.10 |
+| **Dataset-equal mean** | **577,063 / 305** | **61.36 / 49.76** | 33.55 / 27.87 | 41.59 / 32.46 | 46.50 / 37.93 | 43.64 / 26.65 | 40.49 / 25.01 |
 
----
-
-## Benchmark
-
-Each entry reports ontology-compatible accuracy / Macro-F1 (%). Higher is better. The highest accuracy and the highest Macro-F1 are marked separately in each row.
-
-| Dataset | scVerity | SCimilarity | CellTypist | SingleR | CASSIA | mLLMCelltype |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Small intestine | **64.91** / **69.43** | 56.28 / 50.69 | 60.81 / 61.90 | 54.78 / 53.68 | 61.83 / 46.80 | 61.27 / 38.49 |
-| Pan-cancer T-cell | **52.98** / **41.67** | 10.84 / 15.89 | 19.22 / 13.88 | 32.29 / 29.61 | 19.47 / 11.16 | 16.89 / 12.45 |
-| NSCLC T-cell | **66.18** / **38.17** | 33.53 / 17.02 | 44.75 / 21.59 | 52.43 / 30.51 | 49.63 / 22.00 | 43.30 / 24.10 |
-| **Dataset-equal mean** | **61.36** / **49.76** | 33.55 / 27.87 | 41.59 / 32.46 | 46.50 / 37.93 | 43.64 / 26.65 | 40.49 / 25.01 |
-
-The dataset-equal mean weights Small intestine, Pan-cancer T-cell, and NSCLC T-cell equally.
+### Comparative Insights
+- **Substantial Performance Gain:** scVerity outperforms SingleR by **+14.86pp** Accuracy / **+11.83pp** Macro-F1, CellTypist by **+19.77pp** Accuracy / **+17.30pp** Macro-F1, and pretrained SCimilarity by **+27.81pp** Accuracy / **+21.89pp** Macro-F1.
+- **Why Global Foundation Models Collapse on T Cells:** Closely related T-cell subsets share dominant lineage programmes (*CD3D*, *CD3E*, *TRAC*) while distinguishing markers occupy sparse, low-magnitude transcriptional axes. Global Euclidean or cosine metrics collapse fine-grained subtypes into generic ancestors, causing SCimilarity's accuracy to drop to 10.84% in Pan-cancer T-cell. scVerity's cell-conditioned Riemannian metric preserves anisotropic variations, achieving 52.98% accuracy.
 
 ---
 
-## Case study
+## Case Study: Multimodal Lineage Annotation of Human T Cells
 
-The case examines a pediatric thymus and adult peripheral-blood T-cell dataset. scVerity builds a traceable evidence trail from donor-matched RNA comparisons and paired T-cell receptor RNA. This evidence is used to correct CD4/CD8 assignments and reconsider rare MAIT and iNKT populations.
+We evaluate scVerity on **78,228 primary human T cells** across thymus and peripheral blood from 13 donors, evaluated against experimental FACS-sorted ground-truth annotations across five major T-cell lineages ($\mathrm{CD4}^{+}$, $\mathrm{CD8}^{+}$, $\gamma\delta$, MAIT, and iNKT).
 
-![Animated scVerity case showing evidence review, relabeling, and cluster splitting](docs/assets/case-animation.gif)
+### Stage-Wise Performance Progression
 
-The animation shows how candidate labels are revisited through evidence review, relabeling, and localized cluster refinement.
+| Verification Stage | Accuracy (%) | Macro-F1 | Reclassified Cells | Net Correct Gain | Biological Focus |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Manifold Provider** | 52.29 | 0.4304 | 0 | 0 | Initial candidate mapping baseline |
+| **Agent Review** | 55.85 | 0.4534 | 3,949 | +2,784 | CD4/CD8 discordance & local graph splits |
+| **Meta Review** | **56.63** | **0.4761** | 611 | +606 | Paired TCR invariant receptor verification |
+
+<br>
+
+### Visual Evidence & Biological Discoveries
+
+<p align="center">
+  <a href="docs/assets/fig_tcell_iteration.pdf"><img src="docs/assets/fig_tcell_iteration.png" width="92%" alt="Iterative review actions, evidence, and final annotation in human T cells"></a>
+  <br><em>Figure 2: Iterative review actions, donor-matched expression contrasts, and local Leiden graph refinement.</em>
+</p>
+
+<p align="center">
+  <a href="docs/assets/fig_tcell_receptor.pdf"><img src="docs/assets/fig_tcell_receptor.png" width="92%" alt="Meta review, same-cell paired receptor evidence, and sorting validation"></a>
+  <br><em>Figure 3: Same-cell paired TCR evidence, physical tetramer sorting validation, and dropout rescue analysis.</em>
+</p>
+
+#### Key Biological Discoveries:
+1. **Reconciling $\mathrm{CD4}^{+}$/$\mathrm{CD8}^{+}$ Developmental Discordance:** Coreceptor shedding and cytotoxic activation programmes frequently cause cross-lineage confusion. Agent Review resolved discrepancies across all 13 donors, increasing $\mathrm{CD8}^{+}$ recall from **61.25% to 74.22%** with **+2,784 net validated corrections** (1,502 blood cells and 1,664 thymus cells corrected to $\mathrm{CD8}^{+}$, and 436 blood cells corrected to $\mathrm{CD4}^{+}$).
+2. **Dissecting Hidden Thymic Lineages via Local Community Refinement:** In parent thymic cluster envelopes, local graph re-clustering resolved three distinct sub-branches (C1--C3): *TRDC* detection rose from 13.5% in C1 to 83.2% in C2 and 96.6% in C3, isolating an authentic thymic $\gamma\delta$ developmental trajectory.
+3. **High-Fidelity Recovery of Rare Invariant T Cells:** Meta Review integrated same-cell paired TCR sequencing:
+   - **179 iNKT cells** identified by canonical $\alpha$-chain CDR3 (TRAV10--TRAJ18) paired with TRBV25-1: **98.88% precision** (177/179) confirmed by CD1d-PBS57 tetramer sorting.
+   - **432 MAIT cells** identified by canonical TRAV1-2 rearrangement paired with TRAJ33/12/20 and *KLRB1*/*SLC4A10*: **99.54% precision** (430/432) confirmed by MR1-5-OP-RU tetramer sorting.
+4. **Rescuing Technical Dropout via Multimodal Evidence:** Relaxing the transcriptomic requirement for *SLC4A10* while enforcing paired invariant TCRs increased MAIT recall from 69.09% to 84.30% (+144 true cells), and paired TCR alone reached 91.91% (+85 true cells), with false positives strictly constant at 23 cells. Scirpy shared clonotype analysis confirmed identical amino-acid CDR3 sequences with verified MAIT clones.
+
+---
+
+## Architectural Positioning
+
+| Paradigm | Exemplar Tools | Key Limitations | What scVerity Adds |
+| :--- | :--- | :--- | :--- |
+| **Reference Mapping** | SingleR, Azimuth | Bound to fixed reference cohorts; sensitive to batch shifts | Manifold candidates serve as hypotheses tested against query expression |
+| **Foundation Models** | SCimilarity, Geneformer | Global metrics collapse sparse subtype-discriminating axes | Cell-conditioned Riemannian metric, label-free populations, explicit evidence audit |
+| **Marker Review** | Manual / Scripted | Subjective, non-reproducible, lacks multi-scale context | Traceable Analyst-Reviewer loop, split/merge criteria, ontology-constrained release |
+| **LLM Reasoning Agents** | CASSIA, mLLMCelltype | Annotate fixed cluster summaries; prone to hallucination | Grounded query measurement verification layer, multimodal receptor integration, Meta Review |
 
 ---
 
 ## Cyto System
 
-**Cyto** organizes spatiotemporal-cell modeling into composable, biologically grounded modules. Cyto.Identity addresses cell identity and state; the organization indexes perturbation-response, spatial, and other modules as they become available.
+**Cyto** organizes spatiotemporal-cell modeling into composable, biologically grounded modules. **Cyto.Identity** addresses cell identity and state; the organization indexes perturbation-response, spatial, and multi-scale biological foundation modules as they become available.
 
 Explore **[Cyto-System](https://github.com/Cyto-System)**.
 
