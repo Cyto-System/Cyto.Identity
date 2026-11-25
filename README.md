@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Cyto-System/.github/main/profile/assets/cyto_system_banner_dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Cyto-System/.github/main/profile/assets/cyto_system_banner_light.svg">
-      <img alt="Cyto System - BGI Research and Zhongguancun Academy" src="https://raw.githubusercontent.com/Cyto-System/.github/main/profile/assets/cyto_system_banner_light.svg" width="84%">
+      <img alt="Cyto System - Beijing Zhongguancun Academy and BGI Research" src="https://raw.githubusercontent.com/Cyto-System/.github/main/profile/assets/cyto_system_banner_light.svg" width="84%">
     </picture>
   </a>
 </p>
@@ -14,13 +14,13 @@
 
 <p align="center">
   <a href="https://github.com/Cyto-System"><img src="https://img.shields.io/badge/Family-Cyto%20System-1B6B63.svg" alt="Cyto System"></a>
-  <a href="https://github.com/Cyto-System"><img src="https://img.shields.io/badge/Institution-BGI%20Research%20%7C%20Zhongguancun%20Academy-1B6B63.svg" alt="BGI Research | Zhongguancun Academy"></a>
+  <a href="https://github.com/Cyto-System"><img src="https://img.shields.io/badge/Institution-Beijing%20Zhongguancun%20Academy%20%7C%20BGI%20Research-1B6B63.svg" alt="Beijing Zhongguancun Academy | BGI Research"></a>
   <img src="https://img.shields.io/badge/Scope-cell%20identity%20%7C%20state-2B6F88.svg" alt="Cell identity and state">
   <img src="https://img.shields.io/badge/Benchmark-3%20Independent%20Cohorts-success.svg" alt="Benchmark">
   <img src="https://img.shields.io/badge/Case%20Study-78k%20Human%20T%20Cells-informational.svg" alt="Case Study">
 </p>
 
-**Cyto.Identity** is the cell-identity module of the **Cyto spatiotemporal cell model family**, jointly developed by **BGI Research** and **Zhongguancun Academy**. The **scVerity** framework decouples per-cell candidate hypothesis generation from evidence-based biological verification: an **Adaptive Manifold Provider** proposes ranked candidate identities, which are rigorously audited and adjudicated through an iterative, multi-agent reasoning loop against the molecular programmes measured directly in the query sample.
+**Cyto.Identity** is the cell-identity module of the **Cyto Model Family**, jointly developed by **Beijing Zhongguancun Academy** and **BGI Research**. The **scVerity** framework decouples per-cell candidate hypothesis generation from evidence-based biological verification: an **Adaptive Manifold Provider** proposes ranked candidate identities, which are rigorously audited and adjudicated through an iterative, multi-agent reasoning loop against the molecular programmes measured directly in the query sample.
 
 ---
 
@@ -200,4 +200,4 @@ We evaluate scVerity on **78,228 primary human T cells** across thymus and perip
 
 Explore **[Cyto-System](https://github.com/Cyto-System)**.
 
-<p align="center"><sub>Developed by BGI Research and Zhongguancun Academy.</sub></p>
+<p align="center"><sub>Developed by Beijing Zhongguancun Academy and BGI Research.</sub></p>
